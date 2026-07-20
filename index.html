@@ -1,0 +1,480 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>AIX DR — IBM Executive Briefing</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.slide {
+  width: 100vw;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 88px 80px;
+  position: relative;
+}
+
+.topbar { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: #0f62fe; z-index: 99; }
+.logo { position: fixed; top: 14px; left: 28px; font-size: 11px; font-weight: 700; letter-spacing: 4px; color: rgba(255,255,255,0.22); z-index: 99; }
+
+.side-nav { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 9px; z-index: 99; }
+.sdot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.18); cursor: pointer; border: none; padding: 0; display: block; }
+.sdot.on { background: #0f62fe; height: 18px; border-radius: 3px; }
+
+.tag { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #fff; background: #0f62fe; padding: 5px 14px; border-radius: 3px; margin-bottom: 16px; }
+.h1 { font-size: 46px; font-weight: 700; line-height: 1.08; letter-spacing: -1px; margin-bottom: 28px; }
+.h1 em { color: #0f62fe; font-style: normal; }
+.sh { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #0f62fe; margin-bottom: 13px; }
+
+.callout { border-left: 3px solid #0f62fe; background: rgba(15,98,254,0.09); padding: 16px 20px; border-radius: 0 4px 4px 0; font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.88); margin-bottom: 22px; }
+.callout.red   { border-color: #da1e28; background: rgba(218,30,40,0.09); }
+.callout.green { border-color: #24a148; background: rgba(36,161,72,0.09); }
+.callout.amber { border-color: #f1c21b; background: rgba(241,194,27,0.08); }
+
+.backbone-box {
+  background: rgba(218,30,40,0.1);
+  border: 1px solid rgba(218,30,40,0.35);
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.92);
+}
+.backbone-box strong { color: #ff6b6b; }
+
+.two   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+.card { background: #141414; border: 1px solid #252525; border-radius: 6px; padding: 22px 24px; }
+.card ul { list-style: none; padding: 0; }
+.card ul li { font-size: 14px; color: rgba(255,255,255,0.78); padding-left: 16px; position: relative; margin-bottom: 10px; line-height: 1.55; }
+.card ul li::before { content: "›"; position: absolute; left: 0; color: #0f62fe; font-weight: 700; font-size: 16px; line-height: 1.3; }
+.card ul li strong { color: #fff; }
+.hl { color: #0f62fe; font-weight: 700; }
+
+.flow { display: flex; align-items: stretch; gap: 0; margin-bottom: 22px; }
+.fstep { flex: 1; background: #141414; border: 1px solid #252525; padding: 22px 16px; text-align: center; position: relative; }
+.fstep:first-child { border-radius: 6px 0 0 6px; }
+.fstep:last-child  { border-radius: 0 6px 6px 0; }
+.fstep::after { content: "▶"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); color: #0f62fe; font-size: 13px; z-index: 2; }
+.fstep:last-child::after { display: none; }
+.fstep .fn { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: #0f62fe; margin-bottom: 8px; text-transform: uppercase; }
+.fstep .ft { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 7px; }
+.fstep .fd { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.45; }
+
+.impact-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 20px; }
+.icard { background: #141414; border: 1px solid #252525; border-radius: 6px; padding: 24px 22px; }
+.icard .ic-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.icard .ic-icon { width: 40px; height: 40px; border-radius: 4px; background: rgba(15,98,254,0.15); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.icard .ic-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.38); margin-bottom: 3px; }
+.icard .ic-value { font-size: 26px; font-weight: 700; color: #24a148; line-height: 1; }
+.icard .ic-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+.inc-table { width: 100%; border-collapse: collapse; margin-top: 2px; }
+.inc-table thead tr { border-bottom: 1px solid #2a2a2a; }
+.inc-table th { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: rgba(255,255,255,0.32); padding: 0 10px 10px 0; text-align: left; }
+.inc-table td { font-size: 12px; color: rgba(255,255,255,0.75); padding: 8px 10px 8px 0; border-bottom: 1px solid #1a1a1a; line-height: 1.45; vertical-align: middle; }
+.inc-table tr:last-child td { border-bottom: none; }
+.badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+.badge.red   { background: rgba(218,30,40,0.2); color: #ff6b6b; }
+.badge.amber { background: rgba(241,194,27,0.15); color: #f1c21b; }
+.badge.blue  { background: rgba(15,98,254,0.2); color: #78a9ff; }
+.inc-source { font-size: 10px; color: rgba(255,255,255,0.2); margin-top: 10px; text-align: right; }
+.inc-source a { color: #0f62fe; text-decoration: none; }
+
+.prow { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 24px; }
+.pstep { background: #141414; border: 1px solid #252525; border-radius: 6px; padding: 20px 16px; text-align: center; position: relative; }
+.pstep::after { content: "›"; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); color: #0f62fe; font-size: 22px; font-weight: 700; }
+.pstep:last-child::after { display: none; }
+.pn { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: #0f62fe; margin-bottom: 8px; text-transform: uppercase; }
+.pt { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 7px; }
+.pd { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.45; }
+
+.s1 { background: #0a0a0a; align-items: center; text-align: center; }
+.s1-eye { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #0f62fe; margin-bottom: 24px; }
+.s1-big { font-size: 72px; font-weight: 700; line-height: 1.02; letter-spacing: -3px; margin-bottom: 16px; }
+.s1-big span { color: #0f62fe; }
+.s1-sub { font-size: 18px; color: rgba(255,255,255,0.4); margin-bottom: 52px; }
+.s1-rule { width: 52px; height: 3px; background: #0f62fe; margin: 0 auto 44px; }
+.s1-meta { display: flex; gap: 64px; justify-content: center; }
+.s1-ml { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 6px; }
+.s1-mv { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.85); }
+
+.s-ask { background: #0a0a0a; align-items: center; text-align: center; justify-content: center; padding: 80px 100px; }
+.ask-eye { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #0f62fe; margin-bottom: 20px; }
+.ask-big { font-size: 54px; font-weight: 700; line-height: 1.12; letter-spacing: -1.5px; max-width: 780px; margin: 0 auto 48px; }
+.ask-big span { color: #0f62fe; }
+.acards { display: flex; gap: 20px; justify-content: center; margin-bottom: 50px; }
+.acard { background: #141414; border: 1px solid #252525; border-radius: 6px; padding: 30px 28px; text-align: left; width: 230px; }
+.acard .ai { font-size: 26px; margin-bottom: 14px; color: #0f62fe; }
+.acard .at { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.acard .ad { font-size: 13.5px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+.closing { font-size: 17px; color: rgba(255,255,255,0.38); max-width: 600px; margin: 0 auto; line-height: 1.9; }
+.closing strong { color: rgba(255,255,255,0.88); font-size: 18px; }
+
+.hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.18); }
+.hint-line { width: 1px; height: 24px; background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.2)); }
+
+.bg-dark { background: #0a0a0a; }
+.bg-mid  { background: #0e0e0e; }
+.bg-alt  { background: #111111; }
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+<div class="logo">IBM</div>
+<div class="side-nav" id="sidenav"></div>
+
+
+<div class="slide s1 bg-dark">
+  <div class="s1-eye">IBM Infrastructure · Executive Briefing</div>
+  <div class="s1-big">AIX Disaster<br /><span>Recovery</span></div>
+  <div class="s1-sub">Proof of Concept Review &amp; Execution Support Request</div>
+  <div class="s1-rule"></div>
+  <div class="s1-meta">
+    <div><div class="s1-ml">Presented by</div><div class="s1-mv">Fouad Farhoud &amp; Zuhair Siddiqui</div></div>
+    <div><div class="s1-ml">Team</div><div class="s1-mv">AIX Infrastructure · IBM US</div></div>
+  </div>
+  <div class="hint"><span>Scroll to begin</span><div class="hint-line"></div></div>
+</div>
+
+
+<div class="slide bg-alt">
+  <div class="tag">01 — The Problem</div>
+  <div class="h1">Our <em>AIX build servers</em> have<br />a single point of failure</div>
+  <div class="callout red">Our AIX build servers currently reside in a <strong>single physical location</strong> with no standardized, tested recovery plan. If that location becomes unavailable, there is no reliable path to restore operations. We have already seen what that costs.</div>
+  <div class="backbone-box">
+    <strong>Our AIX build servers are the backbone of the entire development pipeline.</strong> When our team goes down, every downstream team that depends on our builds stops with us. A single unplanned outage does not just affect our team — it creates a cascading halt across the organization. The impact of inaction is not isolated. It is organization-wide.
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="sh">What Is Missing Today</div>
+      <ul>
+        <li>No standardized or scheduled backup process across the AIX build servers</li>
+        <li>No documented, repeatable recovery procedures exist anywhere on the team</li>
+        <li>Recovery depends on undocumented knowledge held by a handful of engineers</li>
+        <li>No restore process has ever been formally tested or validated end-to-end</li>
+        <li>No defined Recovery Time Objective agreed upon with stakeholders</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="sh">The Business Risk</div>
+      <ul>
+        <li>Unplanned outages result in <strong>extended, unpredictable downtime</strong></li>
+        <li>Every recovery attempt produces inconsistent, unreliable outcomes</li>
+        <li>Engineering productivity halts entirely — <strong>and takes every dependent team with it</strong></li>
+        <li>No ability to provide stakeholders with any recovery time commitments</li>
+        <li>The longer this goes unaddressed, the larger the exposure grows</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<div class="slide bg-mid">
+  <div class="tag">02 — Incident History</div>
+  <div class="h1">A pattern of <em>infrastructure</em><br />interruptions</div>
+  <div class="callout amber">These are real, documented IBM Cloud incidents pulled directly from IBM's public incident report page. Each one represents a scenario where a tested, standardized recovery plan would have directly reduced downtime and cost. Without one, recovery is slow, inconsistent, and expensive every time.</div>
+  <table class="inc-table">
+    <thead>
+      <tr>
+        <th style="width:115px">Date</th>
+        <th style="width:95px">Severity</th>
+        <th>Incident</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>11 Jun 2025</td>
+        <td><span class="badge red">Critical</span></td>
+        <td>Failures accessing and managing Cloud services across multiple regions</td>
+      </tr>
+      <tr>
+        <td>27 Oct 2023</td>
+        <td><span class="badge red">Critical</span></td>
+        <td>IBM Cloud Console unavailable</td>
+      </tr>
+      <tr>
+        <td>2 Jul 2023</td>
+        <td><span class="badge red">Critical</span></td>
+        <td>Utility Grid Outage impacting FRA05 data center</td>
+      </tr>
+      <tr>
+        <td>22 Oct 2022</td>
+        <td><span class="badge red">Critical</span></td>
+        <td>Seoul 01 Data Center Fire Incident</td>
+      </tr>
+      <tr>
+        <td>21 Jun 2022</td>
+        <td><span class="badge red">Critical</span></td>
+        <td>Availability issues for multiple IBM Cloud clients in all regions</td>
+      </tr>
+      <tr>
+        <td>5 Apr 2021</td>
+        <td><span class="badge red">Critical</span></td>
+        <td>Power outage in Washington D.C. data center</td>
+      </tr>
+      <tr>
+        <td>6 Dec 2020</td>
+        <td><span class="badge red">Critical</span></td>
+        <td>Cooling Infrastructure Power Failure — SAO01</td>
+      </tr>
+      <tr>
+        <td>27 Oct 2020</td>
+        <td><span class="badge amber">High</span></td>
+        <td>WDC04 IBM Cloud Services Network Disruption</td>
+      </tr>
+      <tr>
+        <td>28 Jul 2020</td>
+        <td><span class="badge amber">High</span></td>
+        <td>DAL05 POD03 Backend Private Network Disruption</td>
+      </tr>
+      <tr>
+        <td>IBM Cloud</td>
+        <td><span class="badge blue">Medium</span></td>
+        <td>IBM Cloud Public IPv4 Network Disruption</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="inc-source">Source: <a href="https://cloud.ibm.com/status/incident-reports" target="_blank">cloud.ibm.com/status/incident-reports</a></div>
+</div>
+
+
+<div class="slide bg-alt">
+  <div class="tag">03 — The Solution</div>
+  <div class="h1">A complete, validated, and<br /><em>ready-to-execute</em> recovery workflow</div>
+  <div class="callout green">We built a full end-to-end Disaster Recovery workflow for our AIX build servers — standardized, repeatable, tested, and ready to execute at any moment. This is not a concept. It has been built and validated through real recovery scenarios. The proof of concept is designed to <strong>scale to all IBM teams</strong> that rely on AIX systems.</div>
+  <div class="two">
+    <div class="card">
+      <div class="sh">What We Built</div>
+      <ul>
+        <li><strong>Centralized backup strategy</strong> — weekly validated snapshots of AIX build server images, stored on a dedicated server, always available for recovery</li>
+        <li><strong>Structured recovery workflow</strong> — step-by-step tested procedures for full bare-metal system restoration that any engineer on the team can follow</li>
+        <li><strong>Full documentation suite</strong> — runbooks, architecture guides, onboarding materials, and a demo script built for long-term team use</li>
+        <li><strong>Automation scripts</strong> — orchestrate recovery operations, reduce manual steps, and improve speed across every rebuild</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="sh">What Is Still Needed</div>
+      <ul>
+        <li><strong>Physical relocation support</strong> — the build server needs to be moved to a second location or have a dedicated machine allocated in a separate facility to eliminate the single point of failure</li>
+        <li><strong>Space or resource delegation</strong> — a secondary physical or networked environment where backup systems can operate independently during a primary site failure</li>
+        <li><strong>Leadership coordination</strong> — alignment from stakeholders to greenlight the physical and infrastructure changes needed to fully execute the DR plan</li>
+        <li><strong>Team-wide rollout</strong> — extending the validated workflow to other IBM teams running AIX systems</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<div class="slide bg-mid">
+  <div class="tag">04 — The Backup Process</div>
+  <div class="h1">How we protect the<br /><em>AIX build servers</em> before an incident</div>
+  <div class="callout">We back up the AIX build servers — the systems that run our development pipelines. Each backup captures a complete system image so that if a server fails entirely, it can be restored to its last known-good state. Backups are taken intentionally at stable, low-activity times to guarantee a clean and reliable image.</div>
+  <div class="flow">
+    <div class="fstep"><div class="fn">Step 01</div><div class="ft">Confirm System Stable</div><div class="fd">No active builds or users — system in a known-good state before backup begins</div></div>
+    <div class="fstep"><div class="fn">Step 02</div><div class="ft">Create Full Backup</div><div class="fd">Complete system image captured — OS, configs, filesystems, and all installed software</div></div>
+    <div class="fstep"><div class="fn">Step 03</div><div class="ft">Transfer to Server</div><div class="fd">Backup image sent to the centralized NIM Master — single storage hub for all recovery images</div></div>
+    <div class="fstep"><div class="fn">Step 04</div><div class="ft">Register Resources</div><div class="fd">NIM Master registers the image and makes it available for immediate network-based recovery</div></div>
+    <div class="fstep"><div class="fn">Step 05</div><div class="ft">Verify Integrity</div><div class="fd">Backup validated — confirmed clean, complete, and deployable before being stored</div></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="sh">Schedule &amp; Retention</div>
+      <ul>
+        <li>Full backups run on a <strong>weekly basis</strong>, preferred Friday nights during low-activity windows</li>
+        <li>Each build server owner initiates the backup when the system is in a stable, known-good state</li>
+        <li>All images stored centrally on the NIM Master — a single source of truth for all teams</li>
+        <li><strong>2 to 3 week rotating retention</strong> keeps recent recovery points available without excess storage use</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="sh">What Each Backup Captures</div>
+      <ul>
+        <li>The <strong>complete AIX operating system</strong> and all system configurations</li>
+        <li><strong>Root volume group</strong> — the core of the AIX build server environment</li>
+        <li>All critical system binaries and installed build tooling</li>
+        <li>Device configurations and network settings</li>
+        <li><strong>Data volumes</strong> captured separately via savevg to protect application and user data</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<div class="slide bg-alt">
+  <div class="tag">05 — The Recovery Process</div>
+  <div class="h1">How we restore the<br /><em>AIX build servers</em> when an incident occurs</div>
+  <div class="callout green">When an AIX build server goes down, our recovery process provides a clear, tested path from failure to full operation — without depending on any single engineer's memory. Any engineer on the team can execute the recovery using our runbook. The same process is reusable for any IBM team running AIX systems.</div>
+  <div class="flow">
+    <div class="fstep"><div class="fn">Step 01</div><div class="ft">Incident Declared</div><div class="fd">Failure identified — engineer opens the DR runbook and follows the documented process</div></div>
+    <div class="fstep"><div class="fn">Step 02</div><div class="ft">Locate Backup</div><div class="fd">Most recent validated build server image retrieved from the centralized NIM Master</div></div>
+    <div class="fstep"><div class="fn">Step 03</div><div class="ft">Network Boot</div><div class="fd">Failed server booted over the network, connecting to NIM Master to receive recovery resources</div></div>
+    <div class="fstep"><div class="fn">Step 04</div><div class="ft">OS Reinstalled</div><div class="fd">Base operating system installed cleanly onto the server from NIM-hosted resources</div></div>
+    <div class="fstep"><div class="fn">Step 05</div><div class="ft">Server Restored</div><div class="fd">Full system image applied, configurations verified, build server returned to full operation</div></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="sh">Recovery Paths Supported</div>
+      <ul>
+        <li><strong>Full system restore</strong> — complete rebuild from a backup image for total server failure</li>
+        <li><strong>OS-level rebuild</strong> — fresh operating system install with build configuration restoration</li>
+        <li><strong>Alternate disk recovery</strong> — restore to a secondary disk, minimizing risk to primary data</li>
+        <li><strong>Partial recovery</strong> — targeted file or directory restoration for minor incidents</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="sh">Why This Works for Every Team</div>
+      <ul>
+        <li>The runbook is written so any engineer can follow it — no specialist required</li>
+        <li>Every step is documented, tested, and validated against real build server configurations</li>
+        <li>Automation handles the most error-prone steps to reduce human mistakes during incidents</li>
+        <li>The workflow is <strong>reusable across all IBM teams</strong> running AIX systems</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<div class="slide bg-mid">
+  <div class="tag">06 — How We Got Here</div>
+  <div class="h1">Built with <em>IBM Bob</em> and<br />deep team collaboration</div>
+  <div class="callout">This solution was not built in isolation. It was the result of IBM Bob helping us move faster and smarter, combined with close collaboration with senior AIX engineers at every stage — from identifying the gap to validating the final workflow.</div>
+  <div class="prow">
+    <div class="pstep"><div class="pn">Step 01</div><div class="pt">Gap Identified</div><div class="pd">Recognized the same conditions that caused the snowstorm loss were still fully in place across our AIX environment</div></div>
+    <div class="pstep"><div class="pn">Step 02</div><div class="pt">Designed with IBM Bob</div><div class="pd">Used IBM Bob to architect the full DR workflow, validate every technical decision, and accelerate documentation production</div></div>
+    <div class="pstep"><div class="pn">Step 03</div><div class="pt">Built &amp; Tested</div><div class="pd">Multiple real recovery scenarios executed alongside senior AIX engineers to prove real-world reliability</div></div>
+    <div class="pstep"><div class="pn">Step 04</div><div class="pt">Documented &amp; Ready</div><div class="pd">Full runbooks, onboarding guides, architecture references, and demo scripts finalized and ready for adoption today</div></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="sh">IBM Bob's Contribution</div>
+      <ul>
+        <li>Designed the end-to-end recovery architecture and identified gaps before they became real problems</li>
+        <li>Accelerated all documentation — runbooks, NIM guides, onboarding material, and demo scripts</li>
+        <li>Enabled faster, more confident decisions at every stage — compressing weeks of work into days</li>
+        <li>Validated the solution against <strong>IBM's enterprise standards</strong> and best practices throughout</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="sh">Team Collaboration</div>
+      <ul>
+        <li>Consistent check-ins with <strong>senior AIX engineers</strong> to validate every technical decision before implementation</li>
+        <li>Iterative build, test, and feedback loops with the team throughout the entire project lifecycle</li>
+        <li>All deliverables reviewed, pressure-tested, and aligned with IBM production and team standards</li>
+        <li>Cross-team input to ensure the workflow meets real operational requirements beyond just our team</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<div class="slide bg-alt">
+  <div class="tag">07 — Business Impact</div>
+  <div class="h1">What execution means for<br /><em>IBM's bottom line</em></div>
+  <div class="impact-row">
+    <div class="icard">
+      <div class="ic-top">
+        <div class="ic-icon">⏰</div>
+        <div>
+          <div class="ic-label">RTO — Recovery Time Objective</div>
+          <div class="ic-value">0–4 Hours</div>
+        </div>
+      </div>
+      <div class="ic-desc">Target window to fully restore an AIX build server from the moment an incident is declared — compared to unpredictable, days-long recoveries with no documented process today.</div>
+    </div>
+    <div class="icard">
+      <div class="ic-top">
+        <div class="ic-icon">💾</div>
+        <div>
+          <div class="ic-label">RPO — Recovery Point Objective</div>
+          <div class="ic-value">Up to 1 Week</div>
+        </div>
+      </div>
+      <div class="ic-desc">Data is protected through weekly mksysb and savevg snapshots taken when the client saves. In the worst case, recovery restores the system to its last known-good weekly state — no more data loss than one week.</div>
+    </div>
+    <div class="icard">
+      <div class="ic-top">
+        <div class="ic-icon">💰</div>
+        <div>
+          <div class="ic-label">Cost Protection</div>
+          <div class="ic-value">$10M+ Per Incident</div>
+        </div>
+      </div>
+      <div class="ic-desc">Potential losses protected against per major outage — covering halted build pipelines, missed deliverables, unplanned engineer overtime, and cascading stops across all dependent teams.</div>
+    </div>
+  </div>
+  <div class="three">
+    <div class="card">
+      <div class="sh">Operational Resilience</div>
+      <ul>
+        <li>AIX build servers restored from bare metal at any time using a documented, tested process</li>
+        <li>Recovery no longer depends on the availability of any single engineer</li>
+        <li>Multiple recovery paths ensure every failure mode is covered</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="sh">Engineering Productivity</div>
+      <ul>
+        <li>Build pipelines return faster after any incident — less time and money lost per outage</li>
+        <li>Downstream teams are unblocked sooner — the cascade stops here</li>
+        <li>Engineers spend less time firefighting and more time delivering</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="sh">Scalable Across IBM</div>
+      <ul>
+        <li>The workflow is reusable by any IBM team running AIX systems</li>
+        <li>Documentation and automation reduce ongoing maintenance overhead for all teams</li>
+        <li>Establishes a foundation for <strong>IBM-wide DR standardization</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<div class="slide s-ask bg-dark">
+  <div class="ask-eye">08 — How You Can Help</div>
+  <div class="ask-big">The workflow is built.<br />We need help to <span>execute it</span>.</div>
+  <div class="acards">
+    <div class="acard">
+      <div class="ai">📍</div>
+      <div class="at">Relocate or Extend</div>
+      <div class="ad">Support moving the AIX build server to a second location or delegating space to a machine in a separate facility to eliminate the single point of failure</div>
+    </div>
+    <div class="acard">
+      <div class="ai">👥</div>
+      <div class="at">Coordinate Across Teams</div>
+      <div class="ad">Help align stakeholders and facilities to greenlight the physical and infrastructure changes needed to fully activate the DR plan</div>
+    </div>
+    <div class="acard">
+      <div class="ai">🚀</div>
+      <div class="at">Expand to All Teams</div>
+      <div class="ad">Champion rollout of the validated DR workflow and documentation to every IBM team running AIX systems</div>
+    </div>
+  </div>
+  <div class="closing">
+    The plan is proven. The documentation is ready. The team is prepared.<br />
+    What we need now is the support to make it real.<br /><br />
+    <strong>One decision today protects IBM from tens of millions of dollars in losses tomorrow.</strong>
+  </div>
+</div>
+
+
+</body>
+</html>
